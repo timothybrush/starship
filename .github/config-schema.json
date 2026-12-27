@@ -143,12 +143,12 @@
       }
     },
     "c": {
-      "$ref": "#/$defs/CcConfig",
+      "$ref": "#/$defs/CConfig",
       "default": {
         "format": "via [$symbol($version(-$name) )]($style)",
         "version_format": "v${raw}",
-        "style": "149 bold",
         "symbol": "C ",
+        "style": "149 bold",
         "disabled": false,
         "detect_extensions": [
           "c",
@@ -156,6 +156,7 @@
         ],
         "detect_files": [],
         "detect_folders": [],
+        "detect_env_vars": [],
         "commands": [
           [
             "cc",
@@ -325,12 +326,12 @@
       }
     },
     "cpp": {
-      "$ref": "#/$defs/CcConfig",
+      "$ref": "#/$defs/CppConfig",
       "default": {
         "format": "via [$symbol($version(-$name) )]($style)",
         "version_format": "v${raw}",
-        "style": "149 bold",
         "symbol": "C++ ",
+        "style": "149 bold",
         "disabled": true,
         "detect_extensions": [
           "cpp",
@@ -345,6 +346,7 @@
         ],
         "detect_files": [],
         "detect_folders": [],
+        "detect_env_vars": [],
         "commands": [
           [
             "c++",
@@ -635,6 +637,7 @@
           "fpm.toml"
         ],
         "detect_folders": [],
+        "detect_env_vars": [],
         "commands": [
           [
             "gfortran",
@@ -810,7 +813,8 @@
         ],
         "detect_folders": [
           "Godeps"
-        ]
+        ],
+        "detect_env_vars": []
       }
     },
     "gradle": {
@@ -1026,7 +1030,6 @@
     "jobs": {
       "$ref": "#/$defs/JobsConfig",
       "default": {
-        "threshold": 1,
         "symbol_threshold": 1,
         "number_threshold": 2,
         "format": "[$symbol$number]($style) ",
@@ -1077,8 +1080,6 @@
         "format": "[$symbol$context( \\($namespace\\))]($style) in ",
         "style": "cyan bold",
         "disabled": true,
-        "context_aliases": {},
-        "user_aliases": {},
         "detect_extensions": [],
         "detect_files": [],
         "detect_folders": [],
@@ -1276,7 +1277,8 @@
         ],
         "detect_folders": [
           "node_modules"
-        ]
+        ],
+        "detect_env_vars": []
       }
     },
     "ocaml": {
@@ -1688,7 +1690,8 @@
         "detect_files": [
           "Cargo.toml"
         ],
-        "detect_folders": []
+        "detect_folders": [],
+        "detect_env_vars": []
       }
     },
     "scala": {
@@ -2001,7 +2004,8 @@
           "zig"
         ],
         "detect_files": [],
-        "detect_folders": []
+        "detect_folders": [],
+        "detect_env_vars": []
       }
     },
     "custom": {
@@ -2280,7 +2284,7 @@
       },
       "additionalProperties": false
     },
-    "CcConfig": {
+    "CConfig": {
       "type": "object",
       "properties": {
         "format": {
@@ -2291,13 +2295,13 @@
           "type": "string",
           "default": "v${raw}"
         },
-        "style": {
-          "type": "string",
-          "default": "149 bold"
-        },
         "symbol": {
           "type": "string",
           "default": "C "
+        },
+        "style": {
+          "type": "string",
+          "default": "149 bold"
         },
         "disabled": {
           "type": "boolean",
@@ -2321,6 +2325,13 @@
           "default": []
         },
         "detect_folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "detect_env_vars": {
           "type": "array",
           "items": {
             "type": "string"
@@ -2915,6 +2926,93 @@
         "disabled": {
           "type": "boolean",
           "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "CppConfig": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "default": "via [$symbol($version(-$name) )]($style)"
+        },
+        "version_format": {
+          "type": "string",
+          "default": "v${raw}"
+        },
+        "symbol": {
+          "type": "string",
+          "default": "C++ "
+        },
+        "style": {
+          "type": "string",
+          "default": "149 bold"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "detect_extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "cpp",
+            "cc",
+            "cxx",
+            "c++",
+            "hpp",
+            "hh",
+            "hxx",
+            "h++",
+            "tcc"
+          ]
+        },
+        "detect_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "detect_folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "detect_env_vars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": [
+            [
+              "c++",
+              "--version"
+            ],
+            [
+              "g++",
+              "--version"
+            ],
+            [
+              "clang++",
+              "--version"
+            ]
+          ]
         }
       },
       "additionalProperties": false
@@ -3759,6 +3857,13 @@
           },
           "default": []
         },
+        "detect_env_vars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
         "commands": {
           "type": "array",
           "items": {
@@ -4293,6 +4398,13 @@
           "default": [
             "Godeps"
           ]
+        },
+        "detect_env_vars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
         }
       },
       "additionalProperties": false
@@ -4936,11 +5048,6 @@
     "JobsConfig": {
       "type": "object",
       "properties": {
-        "threshold": {
-          "type": "integer",
-          "format": "int64",
-          "default": 1
-        },
         "symbol_threshold": {
           "type": "integer",
           "format": "int64",
@@ -5094,20 +5201,6 @@
         "disabled": {
           "type": "boolean",
           "default": true
-        },
-        "context_aliases": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          },
-          "default": {}
-        },
-        "user_aliases": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          },
-          "default": {}
         },
         "detect_extensions": {
           "type": "array",
@@ -5700,6 +5793,13 @@
           "default": [
             "node_modules"
           ]
+        },
+        "detect_env_vars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
         }
       },
       "additionalProperties": false
@@ -6740,6 +6840,13 @@
             "type": "string"
           },
           "default": []
+        },
+        "detect_env_vars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
         }
       },
       "additionalProperties": false
@@ -7706,6 +7813,13 @@
           "default": []
         },
         "detect_folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "detect_env_vars": {
           "type": "array",
           "items": {
             "type": "string"
